@@ -93,6 +93,18 @@ ARROW = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-widt
          'stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>')
 
 
+# Search-result title and description for products that get many views but few clicks
+# (Search Console, 7 Nov to 4 Dec 2026). Facts only: MRP and diet come from products.json.
+SEO_OVERRIDES = {
+    "konjac-shuang-hot-spicy": (
+        "Konjac Shuang Hot & Spicy — Spicy Konjac Snack | NORIKO",
+        "Spicy konjac snack: Konjac Shuang in a hot, spicy seasoning. Springy, chewy and vegetarian. A NORIKO Snack, MRP ₹175."),
+    "big-latiao": (
+        "Big Latiao — Spicy Chewy Latiao Strips | NORIKO Snack",
+        "Big Latiao, the classic spicy, chewy gluten strips. Tear off a piece and share. A vegetarian NORIKO Snack, MRP ₹175."),
+}
+
+
 def plain(s):
     """HTML-escaped source text -> plain text, for JSON-LD."""
     return html.unescape(s or "")
@@ -128,6 +140,8 @@ def head(p):
     title = (p["name"] + " — NORIKO " + w["label"]) if is_noriko else (
         p["name"] + " — " + brand + " · NORIKO " + w["label"] + " catalogue")
     desc = plain(p.get("use") or (plain(p["name"]) + ", " + p["size"] + ". NORIKO " + w["label"] + "."))
+    if p["slug"] in SEO_OVERRIDES:
+        title, desc = (html.escape(x, quote=True) for x in SEO_OVERRIDES[p["slug"]])
     ld = {
         "@context": "https://schema.org",
         "@type": "Product",
@@ -615,7 +629,7 @@ TAIL = """
   </div>
 </footer>
 
-<script src="../assets/js/noriko.js?v=16"></script>
+<script src="../assets/js/noriko.js?v=17"></script>
 </body>
 </html>
 """

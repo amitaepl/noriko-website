@@ -478,7 +478,8 @@
   function whatsappLink(message) {
     return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(message);
   }
-  var pageName = document.title.split(' — ')[0].replace(/ Recipe$/, '');
+  /* Page name for the WhatsApp message: drop the " | NORIKO" tail, the " — tagline" and a trailing "Recipe (Vegan)" */
+  var pageName = document.title.split(' | ')[0].split(' — ')[0].replace(/ Recipe( \(.*\))?$/, '');
   /* The first words are what the helpline's NORIKO flow in AiSensy starts on
      ("NORIKO enquiry", "NORIKO HoReCa", "NORIKO retail", "NORIKO recipe"),
      so keep them at the very start of every message. */
